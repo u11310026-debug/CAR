@@ -87,11 +87,11 @@ def web_search(query: str, max_results: int = 10) -> tuple[list[dict], str]:
     """透過 DuckDuckGo 進行免金鑰網頁搜尋（含快取與備援，回傳結果與狀態訊息）"""
     try:
         with DDGS() as ddgs:
-            # 第一次嘗試：指定台灣繁中區域
+            # 指定台灣繁中區域
             results = list(ddgs.text(query, region="tw-tzh", max_results=max_results))
             if results:
                 return results, "ok"
-            # 第二次嘗試：若指定區域無結果，放寬區域限制重試
+            # 若指定區域無結果，放寬區域限制重試
             results_global = list(ddgs.text(query, max_results=max_results))
             if results_global:
                 return results_global, "ok"
@@ -101,7 +101,7 @@ def web_search(query: str, max_results: int = 10) -> tuple[list[dict], str]:
 
 
 def extract_price_info(text: str) -> tuple[str, int | None]:
-    """從文字中萃取台灣車價（萬），回傳 (顯示字串, 對應級距 0~3)"""
+    """從文字中提取台灣車價（萬），回傳 (顯示字串, 對應級距 0~3)"""
     prices = [float(p) for p in re.findall(r'(\d{2,3}(?:\.\d+)?)\s*萬', text) if 40 <= float(p) <= 1500]
     if not prices:
         return "依車型編成而定（詳見來源）", None
@@ -162,7 +162,7 @@ def recommend_top5_cars(ideal_specs: dict, user_limits: dict) -> list[dict]:
                     "car": clean_name,
                     "price": price_str,
                     "tier": tier_text,
-                    "source": "🌐 外部搜尋結果萃取",
+                    "source": "🌐 外部搜尋結果提取",
                     "snippet": r.get('body', '')[:100] + "...",
                     "url": r.get('href', '')
                 })
@@ -173,9 +173,9 @@ def recommend_top5_cars(ideal_specs: dict, user_limits: dict) -> list[dict]:
     if not recommendations and search_status != "ok":
         st.caption(f"ℹ️ 外部搜尋狀態：{search_status}，已自動由內建分級車庫提供精準匹配。")
 
-    # （以下保留原本的 fallback_catalog 與篩選排序程式碼，完全不用動）
     fallback_catalog = [
-        # --- buying = 0 (70萬內) ---
+        
+        # --- buying = 0 (70萬內) ---秉致哥哥獨家資料
         {"car": "Kia Picanto", "price": "約 59.9～67.9 萬", "buying": 0, "maint": 0, "doors": 3, "persons": 1, "lug_boot": 0, "safety": 2, "note": "進口都會小車，配備同級少見完整主動安全輔助。"},
         {"car": "Toyota Yaris Cross", "price": "約 69.5～82 萬", "buying": 0, "maint": 0, "doors": 3, "persons": 2, "lug_boot": 1, "safety": 2, "note": "入門跨界休旅，保養據點多且標配主動安全。"},
         {"car": "Hyundai Venue", "price": "約 73.9～81.9 萬", "buying": 0, "maint": 0, "doors": 3, "persons": 2, "lug_boot": 0, "safety": 2, "note": "預算友善、車身靈活，高剛性車體與基礎主動安全完整。"},
@@ -244,7 +244,7 @@ def recommend_top5_cars(ideal_specs: dict, user_limits: dict) -> list[dict]:
             "car": item["car"],
             "price": item["price"],
             "tier": tier_text,
-            "source": "📋 規格庫精準匹配",
+            "source": "🗽 內建資料庫精準推薦😊",
             "snippet": item["note"],
             "url": ""
         })
