@@ -312,7 +312,7 @@ if st.button("開始篩選並推薦車款（上限 5 台）", type="primary"):
 
         best_spec = matched.sort_values(['distance', 'score'], ascending=[True, False]).iloc[0].to_dict()
 
-        st.subheader("1. 模型鎖定的最佳匹配規格基準")
+        st.subheader("模型鎖定的最佳匹配規格基準")
         col_a, col_b, col_c = st.columns(3)
         col_a.write(f"- **價格級距**：{COL_LABELS['buying'][best_spec['buying']]}\n- **保養費用**：{COL_LABELS['maint'][best_spec['maint']]}")
         col_b.write(f"- **車門數量**：{COL_LABELS['doors'][best_spec['doors']]}\n- **載客量**：{COL_LABELS['persons'][best_spec['persons']]}")
@@ -324,7 +324,7 @@ if st.button("開始篩選並推薦車款（上限 5 台）", type="primary"):
         with st.spinner("正在搜尋並比對符合條件的市售車款..."):
             top_cars = recommend_top5_cars(best_spec, user_limits)
 
-        st.subheader(f"2. 精選推薦車款（共 {len(top_cars)} 台，上限 5 台）")
+        st.subheader(f"精選推薦車款（共 {len(top_cars)} 台，上限 5 台）")
         if not top_cars:
             st.info("目前條件較為特殊，暫無完全匹配的市售車款建議，建議放寬預算或空間限制。")
         else:
