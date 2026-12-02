@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 
-st.set_page_config(page_title="消費者智慧購車推薦系統", page_icon="🚗", layout="wide")
+st.set_page_config(page_title="秉致哥哥獨家消費者智慧購車推薦系統", page_icon="😨", layout="wide")
 
 
 # --- 1. 載入 UCI 資料集並訓練決策樹模型 ---
